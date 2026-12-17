@@ -1,0 +1,2242 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="sticker">
+  <title>آزمون تعاملی ریاضی ششم — ریاضیات و بازی‌های آموزشی</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Sticker style) */
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+
+      /* Ink */
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+
+      /* Rules */
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+
+      /* Accents */
+      --primary: #c2207f;
+      --on-primary: #ffffff;
+      --primary-container: #f080c0;
+      --primary-soft: #fde7f4;
+      --on-primary-container: #2e1a28;
+      --secondary: #7c52aa;
+      --on-secondary: #ffffff;
+      --secondary-soft: #efe7f8;
+      --tertiary: #0096cc;
+      --tertiary-soft: #e0f5fc;
+      --error: #c53030;
+      --on-error: #ffffff;
+      --error-soft: #fde8e8;
+
+      /* Data series */
+      --data-1: #c2207f;
+      --data-2: #7c52aa;
+      --data-3: #0096cc;
+      --data-4: #d96a00;
+      --data-context: #c8b8d0;
+
+      /* Semantic */
+      --positive: #15803d;
+      --on-positive: #ffffff;
+      --positive-soft: #dcfce7;
+      --warning: #b45309;
+      --warning-soft: #fef3c7;
+      --focus: #c2207f;
+
+      /* Fonts (Vazirmatn for Persian + crisp tabular numerals) */
+      --font-headline: 'Vazirmatn', sans-serif;
+      --font-body: 'Vazirmatn', sans-serif;
+      --font-label: 'Vazirmatn', sans-serif;
+
+      /* Shape */
+      --rounded: 1.25rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Style effects (Tinted colorful shadows, zero black/grey shadows) */
+      --shadow-pink: 0 4px 16px rgb(224 64 160 / 0.2);
+      --shadow-pink-deep: 0 10px 28px rgb(224 64 160 / 0.32);
+      --shadow-grape: 0 4px 16px rgb(124 82 170 / 0.2);
+      --shadow-grape-deep: 0 10px 28px rgb(124 82 170 / 0.3);
+      --shadow-sky: 0 4px 16px rgb(0 150 204 / 0.2);
+      --shadow-positive: 0 4px 16px rgb(21 128 61 / 0.18);
+      --pop-scale: scale(1.03);
+      --lift: translateY(-4px);
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.65rem, 1.35rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.08rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
+      --body-size: clamp(0.95rem, 0.9rem + 0.18vw, 1.05rem);
+      --label-size: 0.8125rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.7;
+      letter-spacing: 0;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    h1, h2, h3, h4, p { margin: 0; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 980px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Decorative dot backdrop pattern inside top header */
+    .top-header {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .brand-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .designer-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      align-self: flex-start;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    .display-title {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.2;
+      color: var(--on-surface);
+    }
+    .display-title em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    .subtitle-text {
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 500;
+    }
+
+    .header-status {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border-radius: var(--rounded-full);
+      padding: var(--space-sm) var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .stat-pill.score-pill {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+      box-shadow: var(--shadow-grape);
+    }
+    .stat-pill.student-pill {
+      background: var(--tertiary-soft);
+      color: var(--on-surface);
+    }
+
+    /* Buttons (Pills + Bounce) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: none;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: var(--body-size);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+    }
+    .btn:hover:not(:disabled) {
+      transform: var(--pop-scale);
+    }
+    .btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-primary:hover:not(:disabled) {
+      box-shadow: var(--shadow-pink-deep);
+    }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      box-shadow: var(--shadow-grape-deep);
+    }
+
+    .btn-soft {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-soft:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+
+    .btn-hint {
+      background: var(--tertiary-soft);
+      color: var(--on-surface);
+      box-shadow: var(--shadow-sky);
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      min-height: 44px;
+    }
+
+    .btn-quiet {
+      background: transparent;
+      color: var(--primary);
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+      min-height: 44px;
+    }
+    .btn-quiet:hover:not(:disabled) {
+      background: var(--primary-soft);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+    }
+    .card.shadow-grape { box-shadow: var(--shadow-grape); }
+    .card.shadow-sky { box-shadow: var(--shadow-sky); }
+
+    .hero-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+      animation: popIn var(--dur-long) var(--ease-bounce);
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Stage Stepper */
+    .stepper-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .stepper-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .stage-pill {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--surface-container);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-sm);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-short) var(--ease-out);
+    }
+    .stage-pill.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+      transform: var(--pop-scale);
+    }
+    .stage-pill.done {
+      background: var(--positive-soft);
+      color: var(--positive);
+    }
+
+    .stage-num {
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .stage-pill.done .stage-num {
+      background: var(--positive);
+      color: var(--on-positive);
+    }
+    .stage-pill.active .stage-num {
+      background: var(--on-primary);
+      color: var(--primary);
+    }
+
+    .stage-meta {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .stage-title-short {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .stage-pts {
+      font-size: 0.72rem;
+      opacity: 0.85;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Progress bar (Lollipop pill) */
+    .progress-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .progress-track {
+      flex: 1;
+      height: 14px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      padding: 2px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-bounce);
+    }
+    .progress-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Form Controls */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .input-pill {
+      width: 100%;
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      border: 2px solid var(--outline);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      font-weight: 600;
+      transition: box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .input-pill:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: var(--surface-container-low);
+      box-shadow: 0 0 0 4px var(--primary-soft);
+    }
+
+    /* Avatar sticker selector */
+    .avatar-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .avatar-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      padding: var(--space-md) var(--space-sm);
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      cursor: pointer;
+      font-weight: 700;
+      font-size: var(--label-size);
+      min-height: 44px;
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .avatar-btn:hover {
+      transform: var(--pop-scale);
+      background: var(--surface-container-high);
+    }
+    .avatar-btn.selected {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+      box-shadow: var(--shadow-pink);
+    }
+
+    /* Intro Stage Overview Cards */
+    .stage-preview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(195px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .mini-stage-card {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .mini-tag {
+      display: inline-flex;
+      align-self: flex-start;
+      padding: 2px 10px;
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+
+    /* Question Card */
+    .quiz-layout {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .question-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+      animation: popIn var(--dur-long) var(--ease-bounce);
+    }
+
+    .q-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .q-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .badge-bubblegum {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 800;
+    }
+
+    .badge-grape {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+      border: 2px solid var(--secondary);
+      border-radius: var(--rounded-full);
+      padding: 2px var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    .q-prompt {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.5;
+      color: var(--on-surface);
+    }
+
+    .math-expr {
+      display: inline-block;
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      background: var(--surface-container);
+      padding: 2px 10px;
+      border-radius: var(--rounded-full);
+      color: var(--primary);
+      margin: 0 2px;
+    }
+
+    /* Visual Aid Box inside Question */
+    .visual-aid-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .visual-caption {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+      text-align: center;
+    }
+
+    /* Scoreboard Table (Sticker style) */
+    .sticker-table {
+      width: 100%;
+      max-width: 520px;
+      border-collapse: separate;
+      border-spacing: 0 6px;
+      font-variant-numeric: tabular-nums;
+    }
+    .sticker-table th {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+      padding: var(--space-sm) var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 800;
+      text-align: center;
+    }
+    .sticker-table th:first-child { border-radius: 0 var(--rounded-full) var(--rounded-full) 0; }
+    .sticker-table th:last-child { border-radius: var(--rounded-full) 0 0 var(--rounded-full); }
+    .sticker-table td {
+      background: var(--surface-container-low);
+      padding: var(--space-sm) var(--space-md);
+      text-align: center;
+      font-weight: 700;
+    }
+    .sticker-table td:first-child { border-radius: 0 var(--rounded-full) var(--rounded-full) 0; }
+    .sticker-table td:last-child { border-radius: var(--rounded-full) 0 0 var(--rounded-full); }
+
+    /* Multiple Choice Grid */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .option-card {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      min-height: 58px;
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      cursor: pointer;
+      text-align: right;
+      box-shadow: var(--shadow-sky);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .option-card:hover:not(:disabled) {
+      transform: var(--pop-scale);
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      box-shadow: var(--shadow-pink);
+    }
+    .option-card.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      box-shadow: var(--shadow-pink-deep);
+    }
+    .option-card.correct-choice {
+      border-color: var(--positive);
+      background: var(--positive-soft);
+      color: var(--positive);
+      box-shadow: var(--shadow-positive);
+    }
+    .option-card.wrong-choice {
+      border-color: var(--error);
+      background: var(--error-soft);
+      color: var(--error);
+    }
+    .option-letter {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    .option-card.selected .option-letter {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .option-card.correct-choice .option-letter {
+      background: var(--positive);
+      color: var(--on-positive);
+    }
+    .option-card.wrong-choice .option-letter {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Fill-in-the-blank Panel */
+    .blank-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-md);
+      background: var(--surface-container);
+      padding: var(--space-lg);
+      border-radius: var(--rounded);
+    }
+    .blank-input-wrap {
+      flex: 1;
+      min-width: 190px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .blank-equation-preview {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      font-size: var(--headline-size);
+      font-weight: 800;
+      direction: ltr;
+      unicode-bidi: isolate;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-full);
+    }
+    .blank-slot-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 56px;
+      padding: 2px 12px;
+      border-radius: var(--rounded-full);
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 2px dashed var(--primary);
+    }
+
+    /* Hint & Feedback Banners */
+    .hint-box {
+      background: var(--tertiary-soft);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      color: var(--on-surface);
+      box-shadow: var(--shadow-sky);
+      animation: popIn var(--dur-short) var(--ease-bounce);
+    }
+    .hint-icon-wrap {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--rounded-full);
+      background: var(--tertiary);
+      color: var(--on-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .feedback-box {
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      animation: popIn var(--dur-short) var(--ease-bounce);
+    }
+    .feedback-box.is-correct {
+      background: var(--positive-soft);
+      color: var(--positive);
+      box-shadow: var(--shadow-positive);
+    }
+    .feedback-box.is-wrong {
+      background: var(--error-soft);
+      color: var(--error);
+    }
+    .feedback-title {
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .feedback-detail {
+      color: var(--on-surface);
+      font-weight: 500;
+    }
+
+    .inline-msg {
+      color: var(--error);
+      font-size: var(--label-size);
+      font-weight: 700;
+      min-height: 1.25rem;
+    }
+
+    /* Question Action Footer */
+    .q-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Stage Intermission & Report Card */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-pink);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .kpi-card:nth-child(3n+2) { box-shadow: var(--shadow-sky); }
+    .kpi-card:nth-child(3n+3) { box-shadow: var(--shadow-grape); }
+    .kpi-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .kpi-value {
+      font-size: clamp(1.75rem, 1.4rem + 1vw, 2.4rem);
+      font-weight: 900;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+    }
+    .kpi-card:nth-child(2) .kpi-value { color: var(--secondary); }
+    .kpi-card:nth-child(3) .kpi-value { color: var(--positive); }
+    .kpi-caption {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+
+    /* Lollipop Bar Chart in Report */
+    .stage-bars {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .stage-bar-row {
+      display: grid;
+      grid-template-columns: 190px minmax(0, 1fr) 82px;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .stage-bar-name {
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+    .stage-bar-track {
+      height: 16px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .stage-bar-fill {
+      height: 100%;
+      border-radius: var(--rounded-full);
+      background: var(--data-1);
+      transition: width var(--dur-long) var(--ease-bounce);
+    }
+    .stage-bar-row:nth-child(2) .stage-bar-fill { background: var(--data-2); }
+    .stage-bar-row:nth-child(3) .stage-bar-fill { background: var(--data-3); }
+    .stage-bar-row:nth-child(4) .stage-bar-fill { background: var(--data-4); }
+    .stage-bar-score {
+      font-weight: 800;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      text-align: left;
+    }
+
+    /* Encouragement Banner */
+    .encouragement-card {
+      background: var(--primary-soft);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      align-items: center;
+      gap: var(--space-lg);
+      box-shadow: var(--shadow-pink);
+    }
+    .trophy-circle {
+      width: 68px;
+      height: 68px;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      color: var(--on-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-pink-deep);
+    }
+
+    /* Review List */
+    .review-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .review-item {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .review-q {
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .review-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .pill-ok {
+      background: var(--positive-soft);
+      color: var(--positive);
+      padding: 2px 12px;
+      border-radius: var(--rounded-full);
+    }
+    .pill-err {
+      background: var(--error-soft);
+      color: var(--error);
+      padding: 2px 12px;
+      border-radius: var(--rounded-full);
+    }
+
+    .source-note {
+      text-align: center;
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      padding: var(--space-sm);
+    }
+
+    .hidden { display: none !important; }
+
+    /* Responsive adjustments */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .hero-panel, .question-card {
+        padding: var(--space-lg) var(--space-md);
+      }
+      .form-grid, .options-grid {
+        grid-template-columns: 1fr;
+      }
+      .stepper-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .avatar-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .stage-bar-row {
+        grid-template-columns: 1fr;
+        gap: var(--space-xs);
+      }
+      .stage-bar-score {
+        text-align: right;
+      }
+      .encouragement-card {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Top Header with Designer Name -->
+    <header class="top-header">
+      <div class="brand-block">
+        <span class="designer-badge">
+          <i data-lucide="sparkles" aria-hidden="true"></i>
+          <span>طراح: سحر خانی</span>
+        </span>
+        <h1 class="display-title">ریاضیات و <em>بازی‌های</em> آموزشی</h1>
+        <p class="subtitle-text">آزمون تعاملی مرحله‌ای ریاضی پایه ششم — حل مسئله، جمع و تفریق، ساعت و بازی‌های عددی</p>
+      </div>
+
+      <div class="header-status">
+        <div id="header-student-pill" class="stat-pill student-pill hidden">
+          <i data-lucide="user-check" aria-hidden="true"></i>
+          <span id="header-student-name"></span>
+        </div>
+        <div id="header-score-pill" class="stat-pill score-pill hidden">
+          <i data-lucide="trophy" aria-hidden="true"></i>
+          <span id="header-score-text">امتیاز: ۰ از ۱۲۰</span>
+        </div>
+        <button type="button" id="btn-reset-header" class="btn btn-quiet hidden" onclick="handleResetClick(this)">
+          <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+          <span>شروع مجدد</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Stage Progress Stepper (Visible during quiz) -->
+    <section id="stepper-section" class="stepper-card hidden" aria-label="پیشرفت مراحل آزمون">
+      <div id="stepper-grid" class="stepper-grid"></div>
+      <div class="progress-row">
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0" id="quiz-progressbar">
+          <div class="progress-fill" id="quiz-progress-fill"></div>
+        </div>
+        <span class="progress-label" id="quiz-progress-label">سؤال ۱ از ۱۲</span>
+      </div>
+    </section>
+
+    <!-- Screen 1: Welcome & Student Login -->
+    <main id="screen-login" class="hero-panel">
+      <div style="display: grid; gap: var(--space-sm);">
+        <span class="badge-bubblegum" style="justify-self: start;">خوش آمدی قهرمان ریاضی!</span>
+        <h2 style="font-size: var(--headline-size); font-weight: 900;">آماده‌ای چالش ۴ مرحله‌ای را شروع کنی؟</h2>
+        <p style="color: var(--on-surface-variant);">
+          این آزمون بر اساس کتاب «ریاضیات و بازی‌های آموزشی» طراحی شده است. در هر مرحله با بازی‌های امتیازی، ساختن دهگان کامل، مسئله‌های روزمره و خواندن ساعت روبه‌رو می‌شوی و برای هر سؤال دکمه <strong>راهنمایی</strong> کنار دستت است.
+        </p>
+      </div>
+
+      <form id="login-form" onsubmit="startQuizFromForm(event)" novalidate style="display: grid; gap: var(--space-lg);">
+        <div class="form-grid">
+          <div class="field-group">
+            <label class="field-label" for="input-first-name">نام دانش‌آموز</label>
+            <input id="input-first-name" class="input-pill" type="text" autocomplete="given-name" placeholder="مثلاً: آرش" required>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="input-last-name">نام خانوادگی</label>
+            <input id="input-last-name" class="input-pill" type="text" autocomplete="family-name" placeholder="مثلاً: رضایی" required>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">برچسب دلخواهت را انتخاب کن:</span>
+          <div class="avatar-grid" id="avatar-grid">
+            <button type="button" class="avatar-btn selected" data-avatar="ستاره ریاضی" onclick="selectAvatar('ستاره ریاضی', this)">
+              <i data-lucide="star" aria-hidden="true"></i>
+              <span>ستاره ریاضی</span>
+            </button>
+            <button type="button" class="avatar-btn" data-avatar="قهرمان بازی" onclick="selectAvatar('قهرمان بازی', this)">
+              <i data-lucide="gamepad-2" aria-hidden="true"></i>
+              <span>قهرمان بازی</span>
+            </button>
+            <button type="button" class="avatar-btn" data-avatar="دوچرخه‌سوار تیز" onclick="selectAvatar('دوچرخه‌سوار تیز', this)">
+              <i data-lucide="bike" aria-hidden="true"></i>
+              <span>دوچرخه‌سوار تیز</span>
+            </button>
+            <button type="button" class="avatar-btn" data-avatar="نگهبان زمان" onclick="selectAvatar('نگهبان زمان', this)">
+              <i data-lucide="clock" aria-hidden="true"></i>
+              <span>نگهبان زمان</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="login-error" class="inline-msg" role="alert"></div>
+
+        <div class="stage-preview-grid">
+          <div class="mini-stage-card">
+            <span class="mini-tag">مرحله ۱ • ۳۰ امتیاز</span>
+            <strong>بازی امتیازی و جدول</strong>
+            <span style="font-size: var(--label-size); color: var(--on-surface-variant);">مقایسه و جمع امتیازهای بازی</span>
+          </div>
+          <div class="mini-stage-card">
+            <span class="mini-tag">مرحله ۲ • ۳۰ امتیاز</span>
+            <strong>جمع هوشمند و دوچرخه‌سواری</strong>
+            <span style="font-size: var(--label-size); color: var(--on-surface-variant);">ساختن دهگان و حل مسئله</span>
+          </div>
+          <div class="mini-stage-card">
+            <span class="mini-tag">مرحله ۳ • ۳۰ امتیاز</span>
+            <strong>تفریق و مدادهای سارا</strong>
+            <span style="font-size: var(--label-size); color: var(--on-surface-variant);">تفریق ذهنی و دسته‌ای</span>
+          </div>
+          <div class="mini-stage-card">
+            <span class="mini-tag">مرحله ۴ • ۳۰ امتیاز</span>
+            <strong>ساعت و بازی‌های عددی</strong>
+            <span style="font-size: var(--label-size); color: var(--on-surface-variant);">زمان‌سنجی و الگوهای عددی</span>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md);">
+          <button type="submit" class="btn btn-primary">
+            <span>شروع آزمون مرحله اول</span>
+            <i data-lucide="arrow-left" aria-hidden="true"></i>
+          </button>
+          <span style="font-size: var(--label-size); color: var(--on-surface-variant); font-weight: 600;">
+            هر پاسخ درست = ۱۰ امتیاز • مجموع ۱۲۰ امتیاز
+          </span>
+        </div>
+      </form>
+    </main>
+
+    <!-- Screen 2: Active Quiz Question -->
+    <section id="screen-quiz" class="quiz-layout hidden" aria-live="polite">
+      <div class="question-card" id="question-card">
+        <div class="q-header">
+          <div class="q-badges">
+            <span id="q-stage-badge" class="badge-bubblegum"></span>
+            <span id="q-type-badge" class="badge-grape"></span>
+          </div>
+          <button type="button" id="btn-hint" class="btn btn-hint" onclick="toggleHint()">
+            <i data-lucide="lightbulb" aria-hidden="true"></i>
+            <span id="btn-hint-text">راهنمایی (Hint)</span>
+          </button>
+        </div>
+
+        <h2 id="q-prompt" class="q-prompt"></h2>
+
+        <!-- Dynamic Visual Aid Container -->
+        <div id="q-visual-container" class="visual-aid-box hidden"></div>
+
+        <!-- Hint Box -->
+        <div id="q-hint-box" class="hint-box hidden">
+          <div class="hint-icon-wrap">
+            <i data-lucide="sparkles" aria-hidden="true"></i>
+          </div>
+          <div style="display: grid; gap: 2px;">
+            <strong style="font-size: var(--label-size);">نکته راهنما:</strong>
+            <p id="q-hint-text"></p>
+          </div>
+        </div>
+
+        <!-- Multiple Choice Container -->
+        <div id="mc-options-grid" class="options-grid hidden"></div>
+
+        <!-- Fill in the Blank Container -->
+        <div id="blank-container" class="blank-box hidden">
+          <div id="blank-equation-preview" class="blank-equation-preview hidden"></div>
+          <div class="blank-input-wrap">
+            <label class="field-label" for="blank-answer-input">پاسخ عددی خود را در جای خالی بنویس:</label>
+            <input id="blank-answer-input" class="input-pill" type="text" inputmode="numeric" placeholder="عدد پاسخ را وارد کن…" oninput="handleBlankInput(this.value)" onkeydown="handleBlankKeydown(event)">
+          </div>
+          <button type="button" id="btn-submit-blank" class="btn btn-primary" onclick="submitBlankAnswer()">
+            <i data-lucide="check-circle" aria-hidden="true"></i>
+            <span>ثبت پاسخ</span>
+          </button>
+        </div>
+
+        <div id="q-validation-msg" class="inline-msg" role="alert"></div>
+
+        <!-- Feedback Box -->
+        <div id="q-feedback-box" class="feedback-box hidden">
+          <div id="q-feedback-title" class="feedback-title"></div>
+          <p id="q-feedback-detail" class="feedback-detail"></p>
+        </div>
+
+        <div class="q-actions">
+          <span id="q-stage-score-live" style="font-size: var(--label-size); font-weight: 700; color: var(--on-surface-variant); font-variant-numeric: tabular-nums;"></span>
+          <button type="button" id="btn-next-question" class="btn btn-secondary hidden" onclick="goNextStep()">
+            <span id="btn-next-label">سؤال بعدی</span>
+            <i data-lucide="arrow-left" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screen 3: Stage Intermission Summary -->
+    <section id="screen-stage-summary" class="hero-panel hidden">
+      <div style="display: grid; gap: var(--space-sm);">
+        <span id="stage-summary-badge" class="badge-bubblegum" style="justify-self: start;"></span>
+        <h2 id="stage-summary-title" style="font-size: var(--headline-size); font-weight: 900;"></h2>
+        <p id="stage-summary-desc" style="color: var(--on-surface-variant);"></p>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-label">امتیاز این مرحله</span>
+          <span id="stage-sum-points" class="kpi-value">۰</span>
+          <span class="kpi-caption">از ۳۰ امتیاز ممکن</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">پاسخ‌های درست مرحله</span>
+          <span id="stage-sum-correct" class="kpi-value">۰</span>
+          <span class="kpi-caption">از ۳ سؤال</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">مجموع امتیاز کل تا اینجا</span>
+          <span id="stage-sum-total" class="kpi-value">۰</span>
+          <span class="kpi-caption">از ۱۲۰ امتیاز آزمون</span>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; gap: var(--space-md);">
+        <button type="button" class="btn btn-primary" onclick="continueToNextStage()">
+          <span id="btn-continue-stage-text">ورود به مرحله بعد</span>
+          <i data-lucide="arrow-left" aria-hidden="true"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- Screen 4: Final Report Card (کارنامه جامع) -->
+    <section id="screen-report" class="quiz-layout hidden">
+      <div class="hero-panel">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-md);">
+          <div style="display: grid; gap: var(--space-xs);">
+            <span class="badge-bubblegum" style="justify-self: start;">کارنامه جامع آزمون ریاضی ششم</span>
+            <h2 id="report-student-title" style="font-size: var(--display-size); font-weight: 900;"></h2>
+            <p id="report-student-subtitle" style="color: var(--on-surface-variant); font-weight: 600;"></p>
+          </div>
+          <span class="badge-grape">طراح آزمون: سحر خانی</span>
+        </div>
+
+        <!-- Encouragement Banner -->
+        <div class="encouragement-card">
+          <div class="trophy-circle">
+            <i data-lucide="award" aria-hidden="true"></i>
+          </div>
+          <div style="display: grid; gap: var(--space-xs);">
+            <h3 id="report-feedback-heading" style="font-size: var(--headline-size); font-weight: 900;"></h3>
+            <p id="report-feedback-body" style="color: var(--on-surface); font-weight: 500;"></p>
+          </div>
+        </div>
+
+        <!-- Key Metrics -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-label">امتیاز کل</span>
+            <span id="report-total-score" class="kpi-value">۰</span>
+            <span class="kpi-caption">از ۱۲۰ امتیاز کل</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">درصد موفقیت</span>
+            <span id="report-percent" class="kpi-value">۰٪</span>
+            <span id="report-correct-count" class="kpi-caption">۰ از ۱۲ پاسخ درست</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">استفاده از راهنما</span>
+            <span id="report-hints-used" class="kpi-value">۰</span>
+            <span class="kpi-caption">بار مشاهده نکته راهنما</span>
+          </div>
+        </div>
+
+        <!-- Per-Stage Breakdown -->
+        <div class="card shadow-sky" style="display: grid; gap: var(--space-md);">
+          <h3 style="font-size: var(--subhead-size); font-weight: 800;">عملکرد تفکیکی در ۴ مرحله</h3>
+          <div id="report-stage-bars" class="stage-bars"></div>
+        </div>
+
+        <!-- Question by Question Review -->
+        <div class="card shadow-grape" style="display: grid; gap: var(--space-md);">
+          <h3 style="font-size: var(--subhead-size); font-weight: 800;">مرور کامل سؤال‌ها و پاسخ‌ها</h3>
+          <div id="report-review-list" class="review-list"></div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-md);">
+          <button type="button" class="btn btn-primary" onclick="downloadReportCard()">
+            <i data-lucide="download" aria-hidden="true"></i>
+            <span>دانلود کارنامه متنی</span>
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="handleResetClick(this)">
+            <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+            <span>شروع دوباره آزمون</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="source-note">
+      منبع محتوا: فصل پنجم کتاب ریاضی و بازی‌های آموزشی («مسئله حل کنیم») • طراحی و پیاده‌سازی تعاملی: سحر خانی
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    const STAGES = [
+      {
+        id: 1,
+        shortTitle: `بازی امتیازی`,
+        title: `مرحله اول: بازی امتیازی و جدول داده‌ها`,
+        desc: `مقایسه و جمع امتیازهای امین، مریم و محمد بر اساس بازی آموزشی.`
+      },
+      {
+        id: 2,
+        shortTitle: `جمع هوشمند`,
+        title: `مرحله دوم: ساختن دهگان و دوچرخه‌سواری`,
+        desc: `استفاده از راهبرد ساختن دهگان کامل برای جمع‌های ذهنی و حل مسئله.`
+      },
+      {
+        id: 3,
+        shortTitle: `تفریق و مدادها`,
+        title: `مرحله سوم: تفریق‌های راهبردی و مدادهای سارا`,
+        desc: `حل مسئله خرید مداد و تفریق اعداد دو رقمی به روش ساده.`
+      },
+      {
+        id: 4,
+        shortTitle: `ساعت و الگوها`,
+        title: `مرحله چهارم: ساعت، زمان و بازی‌های عددی`,
+        desc: `خواندن ساعت، محاسبه زمان سپری‌شده و تشخیص الگوی مکمل ۱۰.`
+      }
+    ];
+
+    const QUESTIONS = [
+      {
+        id: `q1`,
+        stage: 1,
+        type: `mc`,
+        topic: `حل مسئله و جدول`,
+        prompt: `در بازی آموزشی، محمد <bdi dir="ltr" class="math-expr">11</bdi> جواب درست، مریم <bdi dir="ltr" class="math-expr">6</bdi> جواب درست و امین <bdi dir="ltr" class="math-expr">2</bdi> جواب درست داده‌اند. محمد چند تا جواب درست بیشتر از مریم داده است؟`,
+        visual: `scoreboard`,
+        options: [
+          { value: `4`, label: `۴ جواب درست` },
+          { value: `5`, label: `۵ جواب درست` },
+          { value: `6`, label: `۶ جواب درست` },
+          { value: `17`, label: `۱۷ جواب درست` }
+        ],
+        correct: `5`,
+        hint: `برای پیدا کردن اختلاف، تعداد جواب‌های مریم (۶) را از محمد (۱۱) کم کن؛ یا از ۶ به سمت ۱۱ بشمار: ۷، ۸، ۹، ۱۰، ۱۱.`,
+        explanation: `برای مقایسه دو مقدار از تفریق استفاده می‌کنیم: <bdi dir="ltr" class="math-expr">11 - 6 = 5</bdi>. پس محمد ۵ جواب درست بیشتر داده است.`
+      },
+      {
+        id: `q2`,
+        stage: 1,
+        type: `blank`,
+        topic: `تفریق مرحله‌ای`,
+        prompt: `برای حل سریع <bdi dir="ltr" class="math-expr">11 - 6</bdi> به روش دهگان، ابتدا یکی کم می‌کنیم تا به ۱۰ برسیم: <bdi dir="ltr" class="math-expr">11 - 1 = 10</bdi>. حالا جای خالی مرحله دوم را کامل کن:`,
+        visual: `numberline11`,
+        equationParts: [`10`, `-`, `?`, `=`, `5`],
+        correct: `5`,
+        hint: `باید در کل ۶ واحد کم کنیم. ۱ واحد را در مرحله اول کم کردیم تا به ۱۰ برسیم؛ ببین از ۶ واحد، چند واحد دیگر باقی مانده که باید از ۱۰ کم شود؟`,
+        explanation: `چون <bdi dir="ltr" class="math-expr">6 = 1 + 5</bdi> است، ابتدا <bdi dir="ltr" class="math-expr">11 - 1 = 10</bdi> و سپس <bdi dir="ltr" class="math-expr">10 - 5 = 5</bdi> می‌شود.`
+      },
+      {
+        id: `q3`,
+        stage: 1,
+        type: `blank`,
+        topic: `جدول و جمع`,
+        prompt: `با توجه به امتیازهای بازی (امین: ۲، مریم: ۶، محمد: ۱۱)، مریم و محمد با هم چند تا جواب درست داده‌اند؟`,
+        visual: `scoreboard`,
+        equationParts: [`6`, `+`, `11`, `=`, `?`],
+        correct: `17`,
+        hint: `عبارت «با هم» نشان می‌دهد باید تعداد جواب‌های مریم (۶) و محمد (۱۱) را با هم جمع کنی.`,
+        explanation: `مجموع جواب‌های درست مریم و محمد برابر است با <bdi dir="ltr" class="math-expr">6 + 11 = 17</bdi>.`
+      },
+      {
+        id: `q4`,
+        stage: 2,
+        type: `mc`,
+        topic: `ساختن دهگان کامل`,
+        prompt: `کدام گزینه روش «ساختن دهگان کامل» را برای پیدا کردن حاصل <bdi dir="ltr" class="math-expr">24 + 6</bdi> درست نشان می‌دهد؟`,
+        visual: `tens24`,
+        options: [
+          { value: `20+10=30`, label: `۲۰ + (۴ + ۶) = ۲۰ + ۱۰ = ۳۰` },
+          { value: `20+6=26`, label: `۲۰ + ۶ = ۲۶` },
+          { value: `24+10=34`, label: `۲۴ + ۱۰ = ۳۴` },
+          { value: `30+6=36`, label: `۳۰ + ۶ = ۳۶` }
+        ],
+        correct: `20+10=30`,
+        hint: `عدد ۲۴ یعنی ۲۰ تا بعلاوه ۴ تا. حالا یکان یعنی ۴ را با ۶ جمع کن تا یک دسته ۱۰ تایی جدید ساخته شود!`,
+        explanation: `در روش دهگان‌ساز، <bdi dir="ltr" class="math-expr">24 = 20 + 4</bdi> است؛ پس <bdi dir="ltr" class="math-expr">4 + 6 = 10</bdi> و <bdi dir="ltr" class="math-expr">20 + 10 = 30</bdi> می‌شود.`
+      },
+      {
+        id: `q5`,
+        stage: 2,
+        type: `blank`,
+        topic: `جمع ذهنی`,
+        prompt: `با کمک روش ساختن دهگان کامل (مثل <bdi dir="ltr" class="math-expr">42 + 8 = 50</bdi> و <bdi dir="ltr" class="math-expr">35 + 5 = 40</bdi>)، حاصل جمع <bdi dir="ltr" class="math-expr">46 + 4</bdi> را پیدا کن:`,
+        visual: `none`,
+        equationParts: [`46`, `+`, `4`, `=`, `?`],
+        correct: `50`,
+        hint: `یکان عدد ۴۶ یعنی ۶ را با ۴ جمع کن (<bdi dir="ltr" class="math-expr">6 + 4 = 10</bdi>). حالا این ۱۰ را به ۴۰ اضافه کن.`,
+        explanation: `از <bdi dir="ltr" class="math-expr">6 + 4 = 10</bdi> یک دهگان جدید ساخته می‌شود؛ پس <bdi dir="ltr" class="math-expr">40 + 10 = 50</bdi>.`
+      },
+      {
+        id: `q6`,
+        stage: 2,
+        type: `mc`,
+        topic: `حل مسئله`,
+        prompt: `در یک مسیر دوچرخه‌سواری، <bdi dir="ltr" class="math-expr">34</bdi> نفر در حال دوچرخه‌سواری بودند. <bdi dir="ltr" class="math-expr">6</bdi> دوچرخه‌سوار دیگر هم به آن‌ها اضافه شدند. حالا چند نفر در حال دوچرخه‌سواری هستند؟`,
+        visual: `bicycle`,
+        options: [
+          { value: `28`, label: `۲۸ نفر` },
+          { value: `39`, label: `۳۹ نفر` },
+          { value: `40`, label: `۴۰ نفر` },
+          { value: `42`, label: `۴۲ نفر` }
+        ],
+        correct: `40`,
+        hint: `داده‌های مسئله: ۳۴ دوچرخه‌سوار + ۶ دوچرخه‌سوار جدید. ببین جمع یکان‌ها (<bdi dir="ltr" class="math-expr">4 + 6</bdi>) چه عددی می‌سازد!`,
+        explanation: `با جمع کردن داده‌ها داریم: <bdi dir="ltr" class="math-expr">34 + 6 = 40</bdi>. پس اکنون ۴۰ نفر در مسیر هستند.`
+      },
+      {
+        id: `q7`,
+        stage: 3,
+        type: `mc`,
+        topic: `حل مسئله مدادها`,
+        prompt: `خانواده‌ی سارا <bdi dir="ltr" class="math-expr">40</bdi> مداد برداشتند، اما <bdi dir="ltr" class="math-expr">7</bdi> تا از آن‌ها را نمی‌خواهند و کنار می‌گذارند. خانواده‌ی سارا چند مداد می‌خرند؟`,
+        visual: `pencils`,
+        options: [
+          { value: `33`, label: `۳۳ مداد` },
+          { value: `37`, label: `۳۷ مداد` },
+          { value: `47`, label: `۴۷ مداد` },
+          { value: `34`, label: `۳۴ مداد` }
+        ],
+        correct: `33`,
+        hint: `تصور کن ۴ بسته ۱۰ تایی مداد داری. از بسته آخر ۷ مداد بردار؛ از آن بسته ۳ مداد و از بقیه ۳ بسته ۱۰ تایی می‌ماند.`,
+        explanation: `اگر از ۴۰ مداد، ۷ مداد کم کنیم داریم: <bdi dir="ltr" class="math-expr">40 - 7 = 33</bdi> مداد.`
+      },
+      {
+        id: `q8`,
+        stage: 3,
+        type: `blank`,
+        topic: `تفریق دو رقمی`,
+        prompt: `حاصل تفریق <bdi dir="ltr" class="math-expr">79 - 5</bdi> را به دست آور و در جای خالی بنویس:`,
+        visual: `none`,
+        equationParts: [`79`, `-`, `5`, `=`, `?`],
+        correct: `74`,
+        hint: `در عدد ۷۹، رقم یکان ۹ است که از ۵ بزرگ‌تر است. فقط <bdi dir="ltr" class="math-expr">9 - 5</bdi> را حساب کن و دهگان (۷۰) را سر جایش نگه دار!`,
+        explanation: `چون <bdi dir="ltr" class="math-expr">9 - 5 = 4</bdi> است، نتیجه برابر می‌شود با <bdi dir="ltr" class="math-expr">79 - 5 = 74</bdi>.`
+      },
+      {
+        id: `q9`,
+        stage: 3,
+        type: `blank`,
+        topic: `تفریق و جای خالی`,
+        prompt: `عدد مناسب برای جای خالی در عبارت تفریق زیر را پیدا کن:`,
+        visual: `none`,
+        equationParts: [`48`, `-`, `?`, `=`, `45`],
+        correct: `3`,
+        hint: `به رقم یکان نگاه کن: از ۴۸ به ۴۵ رسیده‌ایم؛ یعنی از ۸ چند واحد کم شده تا ۵ بماند؟`,
+        explanation: `چون <bdi dir="ltr" class="math-expr">8 - 3 = 5</bdi> است، عدد جای خالی برابر با ۳ است (<bdi dir="ltr" class="math-expr">48 - 3 = 45</bdi>).`
+      },
+      {
+        id: `q10`,
+        stage: 4,
+        type: `mc`,
+        topic: `ساعت و زمان`,
+        prompt: `مسابقه بازی‌های آموزشی در ساعت <bdi dir="ltr" class="math-expr">9:30</bdi> شروع شد و <bdi dir="ltr" class="math-expr">45</bdi> دقیقه طول کشید. این مسابقه چه ساعتی تمام شد؟`,
+        visual: `clock_9_30`,
+        options: [
+          { value: `10:05`, label: `۱۰:۰۵` },
+          { value: `10:15`, label: `۱۰:۱۵` },
+          { value: `9:75`, label: `۹:۷۵` },
+          { value: `10:30`, label: `۱۰:۳۰` }
+        ],
+        correct: `10:15`,
+        hint: `از ساعت ۹:۳۰ به اندازه ۳۰ دقیقه جلو برو تا به ساعت ۱۰:۰۰ برسی. هنوز ۱۵ دقیقه از ۴۵ دقیقه باقی مانده است!`,
+        explanation: `۳۰ دقیقه پس از ۹:۳۰ ساعت ۱۰:۰۰ است و با ۱۵ دقیقه باقی‌مانده، پایان مسابقه ساعت <bdi dir="ltr" class="math-expr">10:15</bdi> می‌شود.`
+      },
+      {
+        id: `q11`,
+        stage: 4,
+        type: `blank`,
+        topic: `ساعت و جمع دقیقه`,
+        prompt: `دوچرخه‌سواران ساعت <bdi dir="ltr" class="math-expr">16:15</bdi> حرکت کردند و <bdi dir="ltr" class="math-expr">35</bdi> دقیقه رکاب زدند. آن‌ها ساعت ۱۶ و چند دقیقه به پایان مسیر رسیدند؟`,
+        visual: `clock_4_15`,
+        equationParts: [`16:15`, `+`, `35 min`, `=`, `16:`, `?`],
+        correct: `50`,
+        hint: `دقیقه شروع (۱۵) را با مدت زمان حرکت (۳۵) جمع کن. ببین حاصل <bdi dir="ltr" class="math-expr">15 + 35</bdi> چند دقیقه می‌شود.`,
+        explanation: `چون <bdi dir="ltr" class="math-expr">15 + 35 = 50</bdi> دقیقه است، زمان رسیدن ساعت <bdi dir="ltr" class="math-expr">16:50</bdi> (۱۶ و ۵۰ دقیقه) خواهد بود.`
+      },
+      {
+        id: `q12`,
+        stage: 4,
+        type: `mc`,
+        topic: `بازی‌های عددی`,
+        prompt: `در یک بازی عددی، کارت‌ها با الگوی «یکان‌های مکمل ۱۰» چیده شده‌اند: <bdi dir="ltr" class="math-expr">35+5=40</bdi>، <bdi dir="ltr" class="math-expr">46+4=50</bdi>، <bdi dir="ltr" class="math-expr">63+7=70</bdi>. کارت بعدی در این بازی کدام گزینه است؟`,
+        visual: `none`,
+        options: [
+          { value: `52+8=60`, label: `۵۲ + ۸ = ۶۰` },
+          { value: `52+6=58`, label: `۵۲ + ۶ = ۵۸` },
+          { value: `45+4=49`, label: `۴۵ + ۴ = ۴۹` },
+          { value: `61+7=68`, label: `۶۱ + ۷ = ۶۸` }
+        ],
+        correct: `52+8=60`,
+        hint: `به رقم‌های یکان در هر جمع نگاه کن: ۵+۵=۱۰، ۶+۴=۱۰، ۳+۷=۱۰. کدام گزینه جمع یکان‌هایش ۱۰ و حاصلش یک دهگان کامل است؟`,
+        explanation: `در <bdi dir="ltr" class="math-expr">52 + 8 = 60</bdi> یکان‌ها (<bdi dir="ltr" class="math-expr">2 + 8 = 10</bdi>) دهگان کامل ۶۰ را می‌سازند.`
+      }
+    ];
+
+    const PERSIAN_LETTERS = [`الف`, `ب`, `ج`, `د`];
+
+    let appState = {
+      screen: `login`,
+      firstName: ``,
+      lastName: ``,
+      avatar: `ستاره ریاضی`,
+      currentIndex: 0,
+      answers: {},
+      hintsUsed: {},
+      blankDraft: ``
+    };
+
+    function toPersianDigits(val) {
+      const map = [`۰`, `۱`, `۲`, `۳`, `۴`, `۵`, `۶`, `۷`, `۸`, `۹`];
+      return String(val).replace(/[0-9]/g, function(d) {
+        return map[Number(d)];
+      });
+    }
+
+    function normalizeNumberInput(str) {
+      if (!str) return ``;
+      const persian = [`۰`, `۱`, `۲`, `۳`, `۴`, `۵`, `۶`, `۷`, `۸`, `۹`];
+      const arabic = [`٠`, `١`, `٢`, `٣`, `٤`, `٥`, `٦`, `٧`, `٨`, `٩`];
+      let out = String(str).trim();
+      for (let i = 0; i < 10; i++) {
+        out = out.split(persian[i]).join(String(i));
+        out = out.split(arabic[i]).join(String(i));
+      }
+      return out.replace(/\s+/g, ``);
+    }
+
+    function computeScoreStats() {
+      let totalPoints = 0;
+      let correctCount = 0;
+      let hintsCount = Object.keys(appState.hintsUsed).filter(function(k) {
+        return Boolean(appState.hintsUsed[k]);
+      }).length;
+      const stageStats = { 1: { points: 0, correct: 0 }, 2: { points: 0, correct: 0 }, 3: { points: 0, correct: 0 }, 4: { points: 0, correct: 0 } };
+
+      QUESTIONS.forEach(function(q) {
+        const rec = appState.answers[q.id];
+        if (rec && rec.isCorrect) {
+          totalPoints += 10;
+          correctCount += 1;
+          stageStats[q.stage].points += 10;
+          stageStats[q.stage].correct += 1;
+        }
+      });
+
+      const maxPoints = QUESTIONS.length * 10;
+      const percent = Math.round((totalPoints / maxPoints) * 100);
+      return { totalPoints: totalPoints, maxPoints: maxPoints, correctCount: correctCount, hintsCount: hintsCount, percent: percent, stageStats: stageStats };
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        /* ignore storage error in standalone preview */
+      }
+    }
+
+    function selectAvatar(label, btn) {
+      appState.avatar = label;
+      const all = document.querySelectorAll(`.avatar-btn`);
+      all.forEach(function(el) {
+        el.classList.remove(`selected`);
+      });
+      if (btn) btn.classList.add(`selected`);
+      persistState();
+    }
+
+    function startQuizFromForm(event) {
+      if (event) event.preventDefault();
+      const fnInput = document.getElementById(`input-first-name`);
+      const lnInput = document.getElementById(`input-last-name`);
+      const errBox = document.getElementById(`login-error`);
+      if (!fnInput || !lnInput || !errBox) return;
+
+      const fn = fnInput.value.trim();
+      const ln = lnInput.value.trim();
+      if (!fn || !ln) {
+        errBox.textContent = `لطفاً نام و نام خانوادگی خود را به صورت کامل وارد کن تا آزمون شروع شود.`;
+        if (!fn) fnInput.focus();
+        else lnInput.focus();
+        return;
+      }
+
+      errBox.textContent = ``;
+      appState.firstName = fn;
+      appState.lastName = ln;
+      appState.screen = `quiz`;
+      appState.currentIndex = 0;
+      appState.answers = {};
+      appState.hintsUsed = {};
+      appState.blankDraft = ``;
+      persistState();
+      renderApp();
+    }
+
+    function handleBlankInput(val) {
+      appState.blankDraft = val;
+      const errBox = document.getElementById(`q-validation-msg`);
+      if (errBox) errBox.textContent = ``;
+      const slot = document.querySelector(`.blank-slot-pill`);
+      if (slot) {
+        const clean = val.trim();
+        slot.textContent = clean ? toPersianDigits(clean) : `؟`;
+      }
+    }
+
+    function handleBlankKeydown(event) {
+      if (event && event.key === `Enter`) {
+        event.preventDefault();
+        submitBlankAnswer();
+      }
+    }
+
+    function selectMcOption(optionValue) {
+      const q = QUESTIONS[appState.currentIndex];
+      if (!q || appState.answers[q.id]) return;
+
+      const isCorrect = optionValue === q.correct;
+      appState.answers[q.id] = {
+        userAnswer: optionValue,
+        isCorrect: isCorrect
+      };
+      persistState();
+      renderApp();
+    }
+
+    function submitBlankAnswer() {
+      const q = QUESTIONS[appState.currentIndex];
+      const input = document.getElementById(`blank-answer-input`);
+      const errBox = document.getElementById(`q-validation-msg`);
+      if (!q || !input || !errBox) return;
+      if (appState.answers[q.id]) return;
+
+      const normalized = normalizeNumberInput(input.value);
+      if (!normalized) {
+        errBox.textContent = `ابتدا عدد پاسخ را در جای خالی بنویس و سپس دکمه ثبت پاسخ را بزن.`;
+        input.focus();
+        return;
+      }
+
+      errBox.textContent = ``;
+      const isCorrect = normalized === q.correct;
+      appState.answers[q.id] = {
+        userAnswer: normalized,
+        isCorrect: isCorrect
+      };
+      appState.blankDraft = ``;
+      persistState();
+      renderApp();
+    }
+
+    function toggleHint() {
+      const q = QUESTIONS[appState.currentIndex];
+      if (!q) return;
+      const hintBox = document.getElementById(`q-hint-box`);
+      const hintBtnText = document.getElementById(`btn-hint-text`);
+      if (!hintBox || !hintBtnText) return;
+
+      const isOpening = hintBox.classList.contains(`hidden`);
+      if (isOpening) {
+        hintBox.classList.remove(`hidden`);
+        hintBtnText.textContent = `بستن راهنما`;
+        if (!appState.hintsUsed[q.id]) {
+          appState.hintsUsed[q.id] = true;
+          persistState();
+        }
+      } else {
+        hintBox.classList.add(`hidden`);
+        hintBtnText.textContent = `راهنمایی (Hint)`;
+      }
+    }
+
+    function goNextStep() {
+      const currentQ = QUESTIONS[appState.currentIndex];
+      if (!currentQ) return;
+
+      const isLastQuestion = appState.currentIndex >= QUESTIONS.length - 1;
+      if (isLastQuestion) {
+        appState.screen = `report`;
+        persistState();
+        renderApp();
+        return;
+      }
+
+      const nextQ = QUESTIONS[appState.currentIndex + 1];
+      if (nextQ && nextQ.stage !== currentQ.stage) {
+        appState.screen = `stage_summary`;
+        persistState();
+        renderApp();
+        return;
+      }
+
+      appState.currentIndex += 1;
+      appState.blankDraft = ``;
+      persistState();
+      renderApp();
+    }
+
+    function continueToNextStage() {
+      appState.currentIndex += 1;
+      appState.blankDraft = ``;
+      appState.screen = `quiz`;
+      persistState();
+      renderApp();
+    }
+
+    function handleResetClick(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        const span = btn.querySelector(`span`);
+        if (span) span.textContent = `برای تأیید دوباره بزن`;
+        setTimeout(function() {
+          if (btn && btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            const s = btn.querySelector(`span`);
+            if (s) s.textContent = btn.id === `btn-reset-header` ? `شروع مجدد` : `شروع دوباره آزمون`;
+          }
+        }, 3500);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      appState = {
+        screen: `login`,
+        firstName: ``,
+        lastName: ``,
+        avatar: `ستاره ریاضی`,
+        currentIndex: 0,
+        answers: {},
+        hintsUsed: {},
+        blankDraft: ``
+      };
+      const fnInput = document.getElementById(`input-first-name`);
+      const lnInput = document.getElementById(`input-last-name`);
+      if (fnInput) fnInput.value = ``;
+      if (lnInput) lnInput.value = ``;
+      persistState();
+      renderApp();
+    }
+
+    function downloadReportCard() {
+      const stats = computeScoreStats();
+      const fullName = `${appState.firstName} ${appState.lastName}`;
+      const lines = [
+        `کارنامه آزمون ریاضی پایه ششم - ریاضیات و بازی‌های آموزشی`,
+        `طراح آزمون: سحر خانی`,
+        `----------------------------------------`,
+        `نام و نام خانوادگی دانش‌آموز: ${fullName}`,
+        `برچسب: ${appState.avatar}`,
+        `امتیاز کل: ${toPersianDigits(stats.totalPoints)} از ${toPersianDigits(stats.maxPoints)}`,
+        `درصد موفقیت: ${toPersianDigits(stats.percent)}٪`,
+        `تعداد پاسخ‌های درست: ${toPersianDigits(stats.correctCount)} از ${toPersianDigits(QUESTIONS.length)}`,
+        `تعداد استفاده از راهنما: ${toPersianDigits(stats.hintsCount)}`,
+        ``,
+        `نتایج تفکیکی مراحل:`
+      ];
+      STAGES.forEach(function(st) {
+        const stData = stats.stageStats[st.id];
+        lines.push(`- ${st.title}: ${toPersianDigits(stData.points)} از ۳۰ امتیاز (${toPersianDigits(stData.correct)} پاسخ درست)`);
+      });
+
+      const content = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `karnameh-riazi-sheshom.txt`
+        });
+      }
+    }
+
+    function buildClockSvg(hourAngle, minuteAngle, timeLabel) {
+      let ticks = ``;
+      for (let i = 0; i < 12; i++) {
+        const deg = i * 30;
+        ticks += `<line x1="80" y1="16" x2="80" y2="23" stroke="var(--on-surface-variant)" stroke-width="2.5" stroke-linecap="round" transform="rotate(${deg} 80 80)" />`;
+      }
+      return `
+        <svg width="160" height="160" viewBox="0 0 160 160" aria-hidden="true">
+          <circle cx="80" cy="80" r="70" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="5" />
+          ${ticks}
+          <text x="80" y="38" text-anchor="middle" fill="var(--on-surface)" font-size="13" font-weight="800">۱۲</text>
+          <text x="128" y="85" text-anchor="middle" fill="var(--on-surface)" font-size="13" font-weight="800">۳</text>
+          <text x="80" y="135" text-anchor="middle" fill="var(--on-surface)" font-size="13" font-weight="800">۶</text>
+          <text x="32" y="85" text-anchor="middle" fill="var(--on-surface)" font-size="13" font-weight="800">۹</text>
+          <line x1="80" y1="80" x2="80" y2="45" stroke="var(--primary)" stroke-width="5" stroke-linecap="round" transform="rotate(${hourAngle} 80 80)" />
+          <line x1="80" y1="80" x2="80" y2="28" stroke="var(--tertiary)" stroke-width="3.5" stroke-linecap="round" transform="rotate(${minuteAngle} 80 80)" />
+          <circle cx="80" cy="80" r="6" fill="var(--primary)" />
+        </svg>
+        <span class="visual-caption">ساعت شروع: <bdi dir="ltr" class="math-expr">${timeLabel}</bdi></span>
+      `;
+    }
+
+    function renderVisualAid(visualType) {
+      const container = document.getElementById(`q-visual-container`);
+      if (!container) return;
+
+      if (!visualType || visualType === `none`) {
+        container.classList.add(`hidden`);
+        container.innerHTML = ``;
+        return;
+      }
+
+      container.classList.remove(`hidden`);
+      if (visualType === `scoreboard`) {
+        container.innerHTML = `
+          <table class="sticker-table">
+            <thead>
+              <tr>
+                <th>نام بازیکن</th>
+                <th>امین</th>
+                <th>مریم</th>
+                <th>محمد</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>تعداد جواب‌های درست</td>
+                <td>۲</td>
+                <td>۶</td>
+                <td>۱۱</td>
+              </tr>
+            </tbody>
+          </table>
+          <span class="visual-caption">جدول امتیازهای بازی آموزشی برگرفته از کتاب درسی</span>
+        `;
+      } else if (visualType === `numberline11`) {
+        container.innerHTML = `
+          <svg width="100%" height="92" viewBox="0 0 420 92" style="max-width: 460px;" aria-hidden="true">
+            <line x1="30" y1="62" x2="390" y2="62" stroke="var(--outline)" stroke-width="3.5" stroke-linecap="round" />
+            <circle cx="70" cy="62" r="7" fill="var(--tertiary)" />
+            <text x="70" y="84" text-anchor="middle" fill="var(--on-surface)" font-size="14" font-weight="800">5</text>
+            <circle cx="290" cy="62" r="7" fill="var(--secondary)" />
+            <text x="290" y="84" text-anchor="middle" fill="var(--on-surface)" font-size="14" font-weight="800">10</text>
+            <circle cx="350" cy="62" r="7" fill="var(--primary)" />
+            <text x="350" y="84" text-anchor="middle" fill="var(--on-surface)" font-size="14" font-weight="800">11</text>
+            <path d="M 350 54 Q 320 20 290 54" fill="none" stroke="var(--primary)" stroke-width="3" stroke-linecap="round" />
+            <text x="320" y="25" text-anchor="middle" fill="var(--primary)" font-size="13" font-weight="800">-1</text>
+            <path d="M 290 54 Q 180 12 70 54" fill="none" stroke="var(--secondary)" stroke-width="3" stroke-dasharray="6 4" stroke-linecap="round" />
+            <text x="180" y="22" text-anchor="middle" fill="var(--secondary)" font-size="13" font-weight="800">- ?</text>
+          </svg>
+          <span class="visual-caption">پله اول: از ۱۱ به ۱۰ می‌رویم (<bdi dir="ltr">11 - 1 = 10</bdi>) • پله دوم: از ۱۰ چقدر کم کنیم تا ۵ شود؟</span>
+        `;
+      } else if (visualType === `tens24`) {
+        container.innerHTML = `
+          <svg width="100%" height="78" viewBox="0 0 380 78" style="max-width: 400px;" aria-hidden="true">
+            <rect x="20" y="18" width="90" height="40" rx="20" fill="var(--secondary-soft)" stroke="var(--secondary)" stroke-width="2.5" />
+            <text x="65" y="43" text-anchor="middle" fill="var(--secondary)" font-size="16" font-weight="900">20</text>
+            <text x="128" y="44" text-anchor="middle" fill="var(--on-surface)" font-size="18" font-weight="900">+</text>
+            <rect x="145" y="18" width="75" height="40" rx="20" fill="var(--primary-soft)" stroke="var(--primary)" stroke-width="2.5" />
+            <text x="182" y="43" text-anchor="middle" fill="var(--primary)" font-size="16" font-weight="900">4</text>
+            <text x="238" y="44" text-anchor="middle" fill="var(--on-surface)" font-size="18" font-weight="900">+</text>
+            <rect x="255" y="18" width="75" height="40" rx="20" fill="var(--tertiary-soft)" stroke="var(--tertiary)" stroke-width="2.5" />
+            <text x="292" y="43" text-anchor="middle" fill="var(--on-surface)" font-size="16" font-weight="900">6</text>
+          </svg>
+          <span class="visual-caption">تجزیه عدد ۲۴ به دهگان (۲۰) و یکان (۴) برای ساختن دهگان جدید با ۶</span>
+        `;
+      } else if (visualType === `bicycle`) {
+        container.innerHTML = `
+          <svg width="100%" height="78" viewBox="0 0 380 78" style="max-width: 400px;" aria-hidden="true">
+            <rect x="16" y="16" width="150" height="44" rx="22" fill="var(--tertiary-soft)" stroke="var(--tertiary)" stroke-width="2.5" />
+            <text x="91" y="43" text-anchor="middle" fill="var(--on-surface)" font-size="15" font-weight="800">۳۴ دوچرخه‌سوار</text>
+            <text x="190" y="44" text-anchor="middle" fill="var(--primary)" font-size="20" font-weight="900">+</text>
+            <rect x="214" y="16" width="150" height="44" rx="22" fill="var(--primary-soft)" stroke="var(--primary)" stroke-width="2.5" />
+            <text x="289" y="43" text-anchor="middle" fill="var(--primary)" font-size="15" font-weight="800">۶ دوچرخه‌سوار</text>
+          </svg>
+          <span class="visual-caption">داده‌های مسئله: ۳۴ نفر در مسیر و ۶ نفر اضافه می‌شوند</span>
+        `;
+      } else if (visualType === `pencils`) {
+        let bundles = ``;
+        for (let b = 0; b < 4; b++) {
+          const x = 35 + b * 85;
+          const isLast = b === 3;
+          bundles += `
+            <rect x="${x}" y="16" width="66" height="46" rx="14" fill="${isLast ? `var(--primary-soft)` : `var(--secondary-soft)`}" stroke="${isLast ? `var(--primary)` : `var(--secondary)`}" stroke-width="2.5" />
+            <text x="${x + 33}" y="44" text-anchor="middle" fill="var(--on-surface)" font-size="14" font-weight="800">${isLast ? `۱۰ (-۷)` : `۱۰ تایی`}</text>
+          `;
+        }
+        container.innerHTML = `
+          <svg width="100%" height="78" viewBox="0 0 390 78" style="max-width: 410px;" aria-hidden="true">
+            ${bundles}
+          </svg>
+          <span class="visual-caption">۴۰ مداد (۴ بسته ۱۰ تایی) که ۷ مداد از آن‌ها کنار گذاشته می‌شود</span>
+        `;
+      } else if (visualType === `clock_9_30`) {
+        container.innerHTML = buildClockSvg(285, 180, `9:30`);
+      } else if (visualType === `clock_4_15`) {
+        container.innerHTML = buildClockSvg(127.5, 90, `16:15`);
+      }
+    }
+
+    function renderHeader() {
+      const studentPill = document.getElementById(`header-student-pill`);
+      const studentName = document.getElementById(`header-student-name`);
+      const scorePill = document.getElementById(`header-score-pill`);
+      const scoreText = document.getElementById(`header-score-text`);
+      const resetBtn = document.getElementById(`btn-reset-header`);
+
+      const isLoggedIn = Boolean(appState.firstName && appState.lastName && appState.screen !== `login`);
+      if (!studentPill || !studentName || !scorePill || !scoreText || !resetBtn) return;
+
+      if (isLoggedIn) {
+        const stats = computeScoreStats();
+        studentPill.classList.remove(`hidden`);
+        scorePill.classList.remove(`hidden`);
+        resetBtn.classList.remove(`hidden`);
+        studentName.textContent = `${appState.firstName} ${appState.lastName} (${appState.avatar})`;
+        scoreText.textContent = `امتیاز: ${toPersianDigits(stats.totalPoints)} از ${toPersianDigits(stats.maxPoints)}`;
+      } else {
+        studentPill.classList.add(`hidden`);
+        scorePill.classList.add(`hidden`);
+        resetBtn.classList.add(`hidden`);
+      }
+    }
+
+    function renderStepper() {
+      const stepperSec = document.getElementById(`stepper-section`);
+      const stepperGrid = document.getElementById(`stepper-grid`);
+      const progressFill = document.getElementById(`quiz-progress-fill`);
+      const progressBar = document.getElementById(`quiz-progressbar`);
+      const progressLabel = document.getElementById(`quiz-progress-label`);
+
+      if (!stepperSec || !stepperGrid || !progressFill || !progressBar || !progressLabel) return;
+
+      if (appState.screen === `login` || appState.screen === `report`) {
+        stepperSec.classList.add(`hidden`);
+        return;
+      }
+
+      stepperSec.classList.remove(`hidden`);
+      const currentQ = QUESTIONS[appState.currentIndex] || QUESTIONS[0];
+      const stats = computeScoreStats();
+
+      let html = ``;
+      STAGES.forEach(function(st) {
+        let cls = `stage-pill`;
+        if (st.id < currentQ.stage) cls += ` done`;
+        else if (st.id === currentQ.stage) cls += ` active`;
+
+        const pts = stats.stageStats[st.id].points;
+        html += `
+          <div class="${cls}">
+            <span class="stage-num">${toPersianDigits(st.id)}</span>
+            <div class="stage-meta">
+              <span class="stage-title-short">${st.shortTitle}</span>
+              <span class="stage-pts">${toPersianDigits(pts)} / ۳۰ امتیاز</span>
+            </div>
+          </div>
+        `;
+      });
+      stepperGrid.innerHTML = html;
+
+      const answeredCount = Object.keys(appState.answers).length;
+      const pct = Math.round((answeredCount / QUESTIONS.length) * 100);
+      progressFill.style.width = `${pct}%`;
+      progressBar.setAttribute(`aria-valuenow`, String(answeredCount));
+      progressLabel.textContent = `سؤال ${toPersianDigits(appState.currentIndex + 1)} از ${toPersianDigits(QUESTIONS.length)}`;
+    }
+
+    function renderQuizQuestion() {
+      const q = QUESTIONS[appState.currentIndex];
+      if (!q) return;
+      const stageObj = STAGES.find(function(s) { return s.id === q.stage; }) || STAGES[0];
+      const existingAns = appState.answers[q.id];
+      const stats = computeScoreStats();
+
+      const stageBadge = document.getElementById(`q-stage-badge`);
+      const typeBadge = document.getElementById(`q-type-badge`);
+      const promptEl = document.getElementById(`q-prompt`);
+      const hintBox = document.getElementById(`q-hint-box`);
+      const hintText = document.getElementById(`q-hint-text`);
+      const hintBtnText = document.getElementById(`btn-hint-text`);
+      const mcGrid = document.getElementById(`mc-options-grid`);
+      const blankBox = document.getElementById(`blank-container`);
+      const blankPreview = document.getElementById(`blank-equation-preview`);
+      const blankInput = document.getElementById(`blank-answer-input`);
+      const submitBlankBtn = document.getElementById(`btn-submit-blank`);
+      const valMsg = document.getElementById(`q-validation-msg`);
+      const fbBox = document.getElementById(`q-feedback-box`);
+      const fbTitle = document.getElementById(`q-feedback-title`);
+      const fbDetail = document.getElementById(`q-feedback-detail`);
+      const stageLive = document.getElementById(`q-stage-score-live`);
+      const nextBtn = document.getElementById(`btn-next-question`);
+      const nextLabel = document.getElementById(`btn-next-label`);
+
+      if (!stageBadge || !typeBadge || !promptEl || !hintBox || !hintText || !hintBtnText || !mcGrid || !blankBox || !blankPreview || !blankInput || !submitBlankBtn || !valMsg || !fbBox || !fbTitle || !fbDetail || !stageLive || !nextBtn || !nextLabel) return;
+
+      stageBadge.textContent = stageObj.title;
+      typeBadge.textContent = q.type === `mc` ? `سؤال ۴ گزینه‌ای • ${q.topic}` : `سؤال جای خالی • ${q.topic}`;
+      promptEl.innerHTML = q.prompt;
+      renderVisualAid(q.visual);
+
+      hintText.innerHTML = q.hint;
+      hintBox.classList.add(`hidden`);
+      hintBtnText.textContent = `راهنمایی (Hint)`;
+      valMsg.textContent = ``;
+
+      if (q.type === `mc`) {
+        mcGrid.classList.remove(`hidden`);
+        blankBox.classList.add(`hidden`);
+        let optsHtml = ``;
+        q.options.forEach(function(opt, idx) {
+          let cls = `option-card`;
+          if (existingAns) {
+            if (opt.value === q.correct) cls += ` correct-choice`;
+            else if (opt.value === existingAns.userAnswer && !existingAns.isCorrect) cls += ` wrong-choice`;
+          }
+          optsHtml += `
+            <button type="button" class="${cls}" ${existingAns ? `disabled` : ``} onclick="selectMcOption('${opt.value}')">
+              <span class="option-letter">${PERSIAN_LETTERS[idx]}</span>
+              <span>${opt.label}</span>
+            </button>
+          `;
+        });
+        mcGrid.innerHTML = optsHtml;
+      } else {
+        mcGrid.classList.add(`hidden`);
+        blankBox.classList.remove(`hidden`);
+        if (q.equationParts && q.equationParts.length) {
+          blankPreview.classList.remove(`hidden`);
+          blankPreview.innerHTML = q.equationParts.map(function(part) {
+            if (part === `?`) {
+              const slotTxt = existingAns ? toPersianDigits(existingAns.userAnswer) : `؟`;
+              return `<span class="blank-slot-pill">${slotTxt}</span>`;
+            }
+            return `<span>${part}</span>`;
+          }).join(``);
+        } else {
+          blankPreview.classList.add(`hidden`);
+        }
+
+        blankInput.value = existingAns ? toPersianDigits(existingAns.userAnswer) : (appState.blankDraft || ``);
+        blankInput.disabled = Boolean(existingAns);
+        submitBlankBtn.disabled = Boolean(existingAns);
+      }
+
+      if (existingAns) {
+        fbBox.classList.remove(`hidden`, `is-correct`, `is-wrong`);
+        fbBox.classList.add(existingAns.isCorrect ? `is-correct` : `is-wrong`);
+        fbTitle.innerHTML = existingAns.isCorrect
+          ? `<i data-lucide="check-circle-2" aria-hidden="true"></i><span>آفرین! پاسخ کاملاً درست بود (+۱۰ امتیاز)</span>`
+          : `<i data-lucide="x-circle" aria-hidden="true"></i><span>نزدیک بود! پاسخ درست: ${toPersianDigits(q.correct)}</span>`;
+        fbDetail.innerHTML = q.explanation;
+
+        nextBtn.classList.remove(`hidden`);
+        const isLast = appState.currentIndex >= QUESTIONS.length - 1;
+        const nextQ = QUESTIONS[appState.currentIndex + 1];
+        if (isLast) {
+          nextLabel.textContent = `مشاهده کارنامه نهایی`;
+        } else if (nextQ && nextQ.stage !== q.stage) {
+          nextLabel.textContent = `مشاهده امتیاز مرحله ${toPersianDigits(q.stage)}`;
+        } else {
+          nextLabel.textContent = `سؤال بعدی`;
+        }
+      } else {
+        fbBox.classList.add(`hidden`);
+        nextBtn.classList.add(`hidden`);
+      }
+
+      const stagePts = stats.stageStats[q.stage].points;
+      stageLive.textContent = `امتیاز مرحله ${toPersianDigits(q.stage)}: ${toPersianDigits(stagePts)} از ۳۰`;
+    }
+
+    function renderStageSummary() {
+      const currentQ = QUESTIONS[appState.currentIndex];
+      const stageObj = STAGES.find(function(s) { return s.id === currentQ.stage; }) || STAGES[0];
+      const nextStageObj = STAGES.find(function(s) { return s.id === currentQ.stage + 1; });
+      const stats = computeScoreStats();
+      const stData = stats.stageStats[stageObj.id];
+
+      const badge = document.getElementById(`stage-summary-badge`);
+      const title = document.getElementById(`stage-summary-title`);
+      const desc = document.getElementById(`stage-summary-desc`);
+      const ptsEl = document.getElementById(`stage-sum-points`);
+      const corEl = document.getElementById(`stage-sum-correct`);
+      const totEl = document.getElementById(`stage-sum-total`);
+      const btnTxt = document.getElementById(`btn-continue-stage-text`);
+
+      if (!badge || !title || !desc || !ptsEl || !corEl || !totEl || !btnTxt) return;
+
+      badge.textContent = `پایان مرحله ${toPersianDigits(stageObj.id)}`;
+      title.textContent = `${appState.firstName} عزیز، ${stageObj.shortTitle} تمام شد!`;
+      desc.textContent = stData.correct === 3
+        ? `فوق‌العاده بود! به هر ۳ سؤال این مرحله پاسخ درست دادی.`
+        : `تلاش خوبی بود! با همین انرژی به مرحله بعد برو.`;
+      ptsEl.textContent = toPersianDigits(stData.points);
+      corEl.textContent = toPersianDigits(stData.correct);
+      totEl.textContent = toPersianDigits(stats.totalPoints);
+      btnTxt.textContent = nextStageObj ? `شروع ${nextStageObj.title}` : `ادامه`;
+    }
+
+    function renderReportCard() {
+      const stats = computeScoreStats();
+      const titleEl = document.getElementById(`report-student-title`);
+      const subEl = document.getElementById(`report-student-subtitle`);
+      const fbHead = document.getElementById(`report-feedback-heading`);
+      const fbBody = document.getElementById(`report-feedback-body`);
+      const totEl = document.getElementById(`report-total-score`);
+      const pctEl = document.getElementById(`report-percent`);
+      const corEl = document.getElementById(`report-correct-count`);
+      const hintEl = document.getElementById(`report-hints-used`);
+      const barsEl = document.getElementById(`report-stage-bars`);
+      const reviewEl = document.getElementById(`report-review-list`);
+
+      if (!titleEl || !subEl || !fbHead || !fbBody || !totEl || !pctEl || !corEl || !hintEl || !barsEl || !reviewEl) return;
+
+      titleEl.textContent = `${appState.firstName} ${appState.lastName}`;
+      subEl.textContent = `برچسب انتخابی: ${appState.avatar} • پایه ششم ابتدایی`;
+
+      let headMsg = ``;
+      let bodyMsg = ``;
+      if (stats.percent >= 85) {
+        headMsg = `درخشان و ممتاز! تو یک استاد واقعی ریاضی هستی!`;
+        bodyMsg = `آفرین ${appState.firstName} جان! تسلط عالی روی حل مسئله، ساختن دهگان کامل، تفریق و محاسبه ساعت نشان دادی.`;
+      } else if (stats.percent >= 65) {
+        headMsg = `بسیار خوب! عملکردی قابل تحسین داشتی!`;
+        bodyMsg = `${appState.firstName} جان، بخش بزرگی از چالش‌ها را عالی حل کردی. با مرور چند نکته در جمع و تفریق، امتیازت کامل می‌شود.`;
+      } else if (stats.percent >= 45) {
+        headMsg = `خوب و رو به پیشرفت!`;
+        bodyMsg = `تلاشت ارزشمند است ${appState.firstName} عزیز! پیشنهاد می‌کنیم دوباره تمرین‌های کتاب را با محور اعداد مرور کنی و آزمون را تکرار کنی.`;
+      } else {
+        headMsg = `شروعی خوب برای یادگیری بیشتر!`;
+        bodyMsg = `نگران نباش ${appState.firstName} جان! هدف این بازی یادگیری گام‌به‌گام است. از دکمه‌های راهنما کمک بگیر و دوباره تلاش کن.`;
+      }
+
+      fbHead.textContent = headMsg;
+      fbBody.textContent = bodyMsg;
+
+      totEl.textContent = toPersianDigits(stats.totalPoints);
+      pctEl.textContent = `${toPersianDigits(stats.percent)}٪`;
+      corEl.textContent = `${toPersianDigits(stats.correctCount)} از ${toPersianDigits(QUESTIONS.length)} پاسخ درست`;
+      hintEl.textContent = toPersianDigits(stats.hintsCount);
+
+      let barsHtml = ``;
+      STAGES.forEach(function(st) {
+        const stData = stats.stageStats[st.id];
+        const w = Math.round((stData.points / 30) * 100);
+        barsHtml += `
+          <div class="stage-bar-row">
+            <span class="stage-bar-name">${toPersianDigits(st.id)}. ${st.shortTitle}</span>
+            <div class="stage-bar-track">
+              <div class="stage-bar-fill" style="width: ${w}%;"></div>
+            </div>
+            <span class="stage-bar-score">${toPersianDigits(stData.points)} / ۳۰</span>
+          </div>
+        `;
+      });
+      barsEl.innerHTML = barsHtml;
+
+      let revHtml = ``;
+      QUESTIONS.forEach(function(q, idx) {
+        const rec = appState.answers[q.id];
+        const isOk = rec && rec.isCorrect;
+        const userTxt = rec ? toPersianDigits(rec.userAnswer) : `بدون پاسخ`;
+        revHtml += `
+          <div class="review-item">
+            <span class="review-q">سؤال ${toPersianDigits(idx + 1)} (${q.topic})</span>
+            <div class="review-meta">
+              <span>پاسخ تو: ${userTxt}</span>
+              <span>پاسخ درست: ${toPersianDigits(q.correct)}</span>
+              <span class="${isOk ? `pill-ok` : `pill-err`}">${isOk ? `درست (+۱۰)` : `نیاز به مرور`}</span>
+            </div>
+          </div>
+        `;
+      });
+      reviewEl.innerHTML = revHtml;
+    }
+
+    function renderApp() {
+      const loginScr = document.getElementById(`screen-login`);
+      const quizScr = document.getElementById(`screen-quiz`);
+      const stageScr = document.getElementById(`screen-stage-summary`);
+      const reportScr = document.getElementById(`screen-report`);
+      if (!loginScr || !quizScr || !stageScr || !reportScr) return;
+
+      loginScr.classList.add(`hidden`);
+      quizScr.classList.add(`hidden`);
+      stageScr.classList.add(`hidden`);
+      reportScr.classList.add(`hidden`);
+
+      renderHeader();
+      renderStepper();
+
+      if (appState.screen === `login`) {
+        loginScr.classList.remove(`hidden`);
+      } else if (appState.screen === `quiz`) {
+        quizScr.classList.remove(`hidden`);
+        renderQuizQuestion();
+      } else if (appState.screen === `stage_summary`) {
+        stageScr.classList.remove(`hidden`);
+        renderStageSummary();
+      } else if (appState.screen === `report`) {
+        reportScr.classList.remove(`hidden`);
+        renderReportCard();
+      }
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object` && saved.screen) {
+            appState = Object.assign(appState, saved);
+            const fnInput = document.getElementById(`input-first-name`);
+            const lnInput = document.getElementById(`input-last-name`);
+            if (fnInput && appState.firstName) fnInput.value = appState.firstName;
+            if (lnInput && appState.lastName) lnInput.value = appState.lastName;
+          }
+        }
+      } catch (err) {
+        /* fallback to default initial state */
+      }
+
+      renderApp();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
